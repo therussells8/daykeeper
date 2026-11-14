@@ -18,6 +18,7 @@
     "deploy:cloudflare": "npm run db:migrate:remote && npm run deploy",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:cloudflare": "node tests/cloudflare-assets.mjs",
     "postbuild": "node scripts/prepare-cloudflare.mjs",
     "types:cloudflare": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js types cloudflare-env.d.ts --config dist/server/wrangler.json --include-runtime false"
   },

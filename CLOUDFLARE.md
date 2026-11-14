@@ -85,6 +85,14 @@ npm run typecheck
 npm test
 ```
 
+After a production build, `npm run test:cloudflare` runs a local Worker regression
+check: the rendered page's CSS, JavaScript, and favicon must load for a verified
+identity and reject anonymous or forged identities. It uses ephemeral local D1
+storage and a generated test key, with no production credentials or database.
+Keep `run_worker_first: true` and the authenticated static-file dispatch in
+`worker/index.ts` together; the App Router handler does not serve built static
+files directly in this configuration.
+
 After changing bindings, build and run `npm run types:cloudflare` to regenerate `cloudflare-env.d.ts`. A deployment dry run is available with `npm run deploy -- --dry-run` after building; it does not deploy or validate live account settings.
 
 To roll back code, use a prior Worker deployment or redeploy a prior Git commit. Database changes and data transfers need their own backup and recovery plan; rolling back a Worker does not roll back D1.

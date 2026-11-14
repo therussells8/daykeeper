@@ -16,7 +16,14 @@ export default {
       if (new URL(request.url).pathname.startsWith('/api/')) return Response.json({ error }, { status, headers });
       return new Response(error, { status, headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' } });
     }
-    const response = await handler.fetch(identityRequest(request, user), env, ctx);
+    const authenticatedRequest = identityRequest(request, user);
+    const pathname = new URL(request.url).pathname;
+    // With run_worker_first, built assets must be dispatched explicitly after
+    // authentication; the App Router handler otherwise returns 404 for them.
+    const isBuiltAsset = pathname.startsWith('/_next/static/') || pathname === '/favicon.svg';
+    const response = !import.meta.env.DEV && isBuiltAsset
+      ? await env.ASSETS.fetch(authenticatedRequest)
+      : await handler.fetch(authenticatedRequest, env, ctx);
     const headers = new Headers(response.headers);
     // Private organizer responses must not be reused by another account or device.
     headers.set('Cache-Control', 'private, no-store');
