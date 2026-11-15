@@ -1,6 +1,6 @@
 # Daykeeper
 
-A colorful, private personal organizer for tasks, birthdays, and events. Built with React, vinext, and Cloudflare Workers, with persistent records in D1.
+A colorful, private personal organizer for tasks, birthdays, events, and work dates. Built with React, vinext, and Cloudflare Workers, with persistent records in D1.
 
 See [CLOUDFLARE.md](CLOUDFLARE.md) for the exact GitHub build settings, database initialization, and Cloudflare Access email-code setup.
 
@@ -9,6 +9,7 @@ See [CLOUDFLARE.md](CLOUDFLARE.md) for the exact GitHub build settings, database
 - Today view with overdue and undated tasks
 - Add, edit, prioritize, complete, reopen, search, and delete tasks
 - Annual birthdays and events, calendar view, and dashboard reminders
+- Work Dates with a dedicated overview card, searchable list, notes, and reminders
 - Responsive phone and desktop layouts
 - Verified Cloudflare Access identity and per-user database records
 

@@ -11,3 +11,5 @@ Dates use the browser's local calendar. Reminder counts use calendar days rather
 Records are scoped to the user ID from a verified Cloudflare Access JWT. Cloudflare Access must allow only the intended email address. In production, missing or invalid configuration blocks access to the whole app. A developer identity is available only in a loopback development build with DAYKEEPER_DEV_AUTH=1.
 
 Deletion asks for confirmation and permanently removes the entry. Backups, undo, recurring tasks, integrations, and AI actions are later work.
+
+Work Dates have their own overview card, navigation, searchable list, notes, annual recurrence, and dashboard reminders. The card counts work dates in the next 30 days. Work dates appear in the calendar and reminders; Upcoming moments counts only birthdays and events. Past work dates remain in the Work Dates list.

@@ -21,3 +21,13 @@ test('reminder day counts do not drift across daylight saving changes',()=>{
   assert.equal(daysUntil('2026-03-09','2026-03-07'),2);
   assert.equal(daysUntil('2027-01-01','2026-12-31'),1);
 });
+
+
+test('work dates require valid dates and preserve category, notes and recurrence',()=>{
+  const work = {...entry,kind:'work',title:'Project deadline',date:'2026-11-20',annual:false,notes:'Send the final draft'};
+  assert.deepEqual(entrySchema.parse(work),work);
+  assert.equal(occurrence(work,'2026-11-21'),'2026-11-20');
+  assert.ok(!entrySchema.safeParse({...work,date:''}).success);
+  assert.ok(!entrySchema.safeParse({...work,date:'2026-02-30'}).success);
+  assert.equal(occurrence({...work,annual:true},'2026-11-21'),'2027-11-20');
+});
