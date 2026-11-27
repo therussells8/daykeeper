@@ -12,4 +12,4 @@ Records are scoped to the user ID from a verified Cloudflare Access JWT. Cloudfl
 
 Deletion asks for confirmation and permanently removes the entry. Backups, undo, recurring tasks, integrations, and AI actions are later work.
 
-Work Dates have their own overview card, navigation, searchable list, notes, annual recurrence, and dashboard reminders. The card counts work dates in the next 30 days. Work dates appear in the calendar and reminders; Upcoming moments counts only birthdays and events. Past work dates remain in the Work Dates list.
+Work Dates have their own overview card, navigation, searchable list, notes, annual recurrence, and dashboard reminders. The card counts work dates in the next 30 days. Work dates appear in the calendar and reminders; Upcoming moments counts only birthdays and events. The Work Dates list shows today and future occurrences, with notes beneath each date when available.
